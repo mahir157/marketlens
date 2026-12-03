@@ -6,7 +6,7 @@ An end-to-end market analytics project: a **daily ETL pipeline** that loads 100 
 
 ![Market overview](docs/img/overview.png)
 
-*Screenshots use the built-in synthetic demo data; the live pipeline loads real prices from Yahoo Finance.*
+*Screenshots are from the live dashboard, running on real end-of-day prices from Yahoo Finance.*
 
 <details>
 <summary>More screenshots: stock deep-dive, screener, pipeline health</summary>

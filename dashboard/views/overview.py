@@ -7,7 +7,7 @@ import streamlit as st
 
 from dashboard import common
 from dashboard.glossary import tip
-from dashboard.theme import BLUE, DIVERGING, GAIN, GREY, LOSS, ORANGE, style_fig
+from dashboard.theme import BLUE, DIVERGING, GAIN, GREY, LOSS, ORANGE, PAGE, style_fig
 
 PERIODS = {"1D": "ret_1d", "1W": "ret_1w", "1M": "ret_1m", "3M": "ret_3m", "YTD": "ret_ytd", "1Y": "ret_1y"}
 
@@ -45,7 +45,7 @@ with left:
         hovertemplate="%{y}: %{text}<extra></extra>"))
     style_fig(fig, height=400, hover="closest")
     fig.update_xaxes(tickformat=".1%", showgrid=True, zeroline=True, zerolinecolor=GREY, zerolinewidth=1,
-                     range=[min(sec[col].min() * 1.5, -0.45 * sec[col].abs().max(), -0.001), max(sec[col].max() * 1.35, 0.001)])
+                     range=[min(sec[col].min() * 1.5, -0.45 * sec[col].abs().max(), -0.001), max(sec[col].max() * 1.6, 0.001)])
     fig.update_yaxes(showgrid=False)
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     st.caption(f"Average {period} return by sector. " + tip("sector"))
@@ -66,10 +66,10 @@ with right:
     fig = go.Figure(go.Treemap(
         ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
         marker=dict(colors=colors, colorscale=DIVERGING, cmid=0, cmin=-lim, cmax=lim,
-                    line=dict(width=1.5, color="#FFFFFF")),
+                    line=dict(width=1.5, color=PAGE)),
         customdata=np.column_stack([text, names]), texttemplate="<b>%{label}</b><br>%{customdata[0]}",
         hovertemplate="<b>%{label}</b> %{customdata[1]}<br>" + period + " return: %{customdata[0]}<extra></extra>",
-        textfont=dict(size=13), pathbar=dict(visible=False), tiling=dict(pad=2)))
+        textfont=dict(size=13, color="#ffffff"), pathbar=dict(visible=False), tiling=dict(pad=2)))
     style_fig(fig, height=400, hover="closest")
     fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})

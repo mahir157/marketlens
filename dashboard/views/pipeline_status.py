@@ -33,14 +33,14 @@ st.subheader("How the data flows")
 st.graphviz_chart("""
 digraph G {
   rankdir=LR; bgcolor="transparent";
-  node [shape=box, style="rounded,filled", fillcolor="#F5F7FA", color="#B8C4D6", fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
-  edge [color="#666666", arrowsize=0.7];
+  node [shape=box, style="rounded,filled", fillcolor="#191919", color="#474747", fontcolor="#efefef", fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [color="#9c9c9c", arrowsize=0.7];
   src [label="Yahoo Finance\\n(yfinance)"];
   load [label="Incremental load\\nnew days only"];
-  raw [label="DuckDB\\nraw_prices", fillcolor="#cce3fd"];
+  raw [label="DuckDB\\nraw_prices", fillcolor="#0e3d7e", color="#338ced"];
   sql [label="SQL transforms\\nreturns, averages, volatility,\\ndrawdown, beta, breadth"];
   py [label="Python indicators\\nRSI, MACD, Bollinger"];
-  gate [label="Data-quality gate\\n(blocks bad data)", fillcolor="#fde2cf", color="#f47230"];
+  gate [label="Data-quality gate\\n(blocks bad data)", fillcolor="#4a2410", color="#e76624"];
   pub [label="Publish\\nGitHub Release"];
   app [label="This dashboard"];
   src -> load -> raw -> sql -> gate; raw -> py -> gate; gate -> pub -> app;

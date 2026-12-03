@@ -63,9 +63,9 @@ if show_ma:
 if show_bb:
     fig.add_scatter(x=view["date"], y=view["bb_upper"], name="Upper band", mode="lines", line=dict(color=GREY, width=1, dash="dot"), row=1, col=1)
     fig.add_scatter(x=view["date"], y=view["bb_lower"], name="Lower band", mode="lines", line=dict(color=GREY, width=1, dash="dot"),
-                    fill="tonexty", fillcolor="rgba(102,102,102,0.07)", row=1, col=1)
+                    fill="tonexty", fillcolor="rgba(156,156,156,0.10)", row=1, col=1)
 if show_vol:
-    fig.add_bar(x=view["date"], y=view["volume"], name="Volume", marker=dict(color="#B8C4D6"), row=2, col=1)
+    fig.add_bar(x=view["date"], y=view["volume"], name="Volume", marker=dict(color="#5a6272"), row=2, col=1)
 fig.add_scatter(x=view["date"], y=view["rsi14"], name="RSI", mode="lines", line=dict(color=BLUE, width=1.6), row=3, col=1)
 for lvl in (30, 70):
     fig.add_hline(y=lvl, line=dict(color=GREY, width=1, dash="dot"), row=3, col=1)
@@ -118,7 +118,7 @@ with d1:
     level = view.set_index("date")["close"]
     dd = metrics.drawdown_series(level)
     fig = go.Figure(go.Scatter(x=dd.index, y=dd.values, mode="lines", fill="tozeroy", name="Drawdown",
-                               line=dict(color=LOSS, width=1.5), fillcolor="rgba(220,60,61,0.15)",
+                               line=dict(color=LOSS, width=1.5), fillcolor="rgba(235,98,99,0.18)",
                                hovertemplate="%{y:.1%}"))
     style_fig(fig, "Drawdown: distance below the previous high", height=320)
     fig.update_yaxes(tickformat=".0%")
@@ -154,7 +154,7 @@ else:
     names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     text = grid.map(lambda v: "" if pd.isna(v) else f"{v * 100:+.1f}%")
     fig = go.Figure(go.Heatmap(z=grid.values, x=names, y=[str(y) for y in grid.index], text=text.values,
-                               texttemplate="%{text}", textfont=dict(size=11), colorscale=DIVERGING, zmid=0,
+                               texttemplate="%{text}", textfont=dict(size=11, color="#ffffff"), colorscale=DIVERGING, zmid=0,
                                zmin=-lim, zmax=lim, xgap=2, ygap=2, showscale=False,
                                hovertemplate="%{y} %{x}: %{text}<extra></extra>"))
     style_fig(fig, height=60 + 44 * len(grid), hover="closest")
