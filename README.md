@@ -2,7 +2,7 @@
 
 An end-to-end market analytics project: a **daily ETL pipeline** that loads 100 large-cap US stocks (plus the S&P 500 benchmark) into a **SQL database**, runs **data-quality checks** before anything is published, and serves the results in an **interactive Streamlit dashboard**.
 
-<!-- Live dashboard: add your Streamlit Community Cloud link here after deploying -->
+**[Live dashboard → marketlens-mahir.streamlit.app](https://marketlens-mahir.streamlit.app)** (refreshes every weekday after the US close)
 
 ![Market overview](docs/img/overview.png)
 
@@ -27,7 +27,7 @@ An end-to-end market analytics project: a **daily ETL pipeline** that loads 100 
 | **Indicators (Python)** | RSI (Wilder), MACD (12/26/9), Bollinger Bands (20, 2σ) |
 | **Dashboard** | 4 pages: market overview, stock deep-dive, screener (with CSV export), pipeline health |
 | **Automation** | GitHub Actions refreshes the data every weekday after the US market closes |
-| **Quality** | 54 automated tests; 19 data-quality checks that block publishing when data looks wrong |
+| **Quality** | 55 automated tests; 19 data-quality checks that block publishing when data looks wrong |
 
 ## Architecture
 
