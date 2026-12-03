@@ -1,0 +1,57 @@
+name: Daily data refresh
+
+# Runs every weekday at 21:30 UTC: 5:30pm US Eastern in summer (EDT), 4:30pm in
+# winter (EST), so always after the 4:00pm market close.
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      full_refresh:
+        description: "Re-download every ticker's full history"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # needed to create/update the data-latest release
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MARKETLENS_DB: data/marketlens.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+
+      - name: Download the previous database (so only new days are fetched)
+        run: |
+          mkdir -p data
+          gh release download data-latest --pattern marketlens.duckdb --dir data --clobber \
+            || echo "No previous release yet: first run will load the full history."
+
+      - name: Run pipeline (a failed data-quality check stops here)
+        run: |
+          if [ "${{ inputs.full_refresh }}" = "true" ]; then
+            python -m marketlens run --full-refresh
+          else
+            python -m marketlens run
+          fi
+
+      - name: Publish database to the data-latest release
+        run: |
+          gh release view data-latest >/dev/null 2>&1 || \
+            gh release create data-latest --title "Latest data" \
+              --notes "Daily-refreshed DuckDB database. Replaced automatically by the Daily data refresh workflow."
+          gh release upload data-latest data/marketlens.duckdb --clobber

@@ -1,0 +1,26 @@
+# Environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data: the database is rebuilt by the pipeline and published as a release asset
+*.duckdb
+*.duckdb.wal
+*.db
+data/*
+!data/.gitkeep
+
+# Secrets and local files
+.env
+.env.*
+secrets.toml
+.streamlit/secrets.toml
+.DS_Store
+.vscode/
+.idea/
