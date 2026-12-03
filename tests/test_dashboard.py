@@ -51,3 +51,23 @@ def test_screener_filters_apply(app):
     assert any("100** of 100" in m.value for m in app.markdown)
     app.text_input[0].input("apple").run()
     assert any("1** of 100" in m.value for m in app.markdown)
+
+
+def test_untouched_screener_never_hides_stocks_even_with_extreme_values(db_file, tmp_path, monkeypatch):
+    import shutil
+    import duckdb
+    from dashboard import common
+    copy = tmp_path / "extreme.duckdb"
+    shutil.copy(db_file, copy)
+    con = duckdb.connect(str(copy))
+    con.execute("UPDATE stock_snapshot SET beta_1y = -0.8 WHERE ticker IN (SELECT ticker FROM stock_snapshot LIMIT 30)")
+    con.execute("UPDATE stock_snapshot SET vol_1y = 1.7, ret_1y = 4.5 WHERE ticker IN (SELECT ticker FROM stock_snapshot LIMIT 5)")
+    con.close()
+    monkeypatch.setenv("MARKETLENS_DB", str(copy))
+    common._connection.clear()
+    common._cached_query.clear()
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    at.switch_page("dashboard/views/screener.py").run()
+    assert not at.exception
+    assert any("100** of 100" in m.value for m in at.markdown)
